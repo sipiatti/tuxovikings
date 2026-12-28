@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tuxovikings"
+version = "0.2.0"
+description = "Tuxo Vikings - oldalnezetes, csempes kooperativ pingvin fejtoro platformjatek (3 epizod, 15 palya) / side-view co-op penguin puzzle platformer"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Siposs Attila", email = "sipiatti@gmail.com" }]
+dependencies = ["pygame>=2.1", "numpy>=1.20"]
+
+[project.scripts]
+tuxovikings = "tuxovikings.app:main"
+
+[tool.setuptools]
+packages = ["tuxovikings"]
+
+[tool.setuptools.package-data]
+tuxovikings = ["assets/fonts/*", "levels/*.json"]

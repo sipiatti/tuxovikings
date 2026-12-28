@@ -1,0 +1,157 @@
+{
+  "num": 8,
+  "episode": 2,
+  "id": "lvl_08_labyrinth",
+  "title_hu": "8. A fagyott labirintus",
+  "title_en": "8. Frozen Labyrinth",
+  "hint_hu": "Az időzített kart húzd meg, míg társad átsuhan a jégen! A kék kulcs a vízben, a piros a magasban van.",
+  "hint_en": "Pull the timed lever while a teammate sprints across the ice! Blue key is in water, red key up high.",
+  "spawns": {
+    "villam": [
+      2,
+      13
+    ],
+    "bardos": [
+      4,
+      13
+    ],
+    "pajzsi": [
+      6,
+      13
+    ]
+  },
+  "grid": [
+    "######################################################",
+    "#...................#..........................#.#...#",
+    "#...................#..........................#.#...#",
+    "#...................#..........................#.#...#",
+    "#...................#..............H...........#.#...#",
+    "#...................#........#####...UU........#.#...#",
+    "#...................#................UU#######L#.#...#",
+    "#...................#................UU.......L#.#...#",
+    "#...................#................UU.......L#.#...#",
+    "#...................#................UU.......L#.#...#",
+    "#...................#..L###########L.UU.......L#.#...#",
+    "#...................#..L...........L.UU.......L#.#...#",
+    "#......................L...........L.UU.......L...EEE#",
+    "#......................L...........L.UU.......L...EEE#",
+    "#########IIIIIIIIIII#####~~~~~~~######################",
+    "#########################~~~~~~~######################",
+    "######################################################"
+  ],
+  "objects": [
+    {
+      "type": "switch",
+      "id": "sw_time",
+      "tx": 8,
+      "ty": 13,
+      "target_ids": [
+        "d1"
+      ],
+      "duration": 7.5
+    },
+    {
+      "type": "door",
+      "id": "d1",
+      "tx": 20,
+      "ty": 12,
+      "height": 2,
+      "color": "green",
+      "open": false
+    },
+    {
+      "type": "switch",
+      "id": "sw_perm",
+      "tx": 21,
+      "ty": 13,
+      "target_ids": [
+        "d1"
+      ]
+    },
+    {
+      "type": "icicle",
+      "id": "ic1",
+      "tx": 13,
+      "ty": 1
+    },
+    {
+      "type": "icicle",
+      "id": "ic2",
+      "tx": 17,
+      "ty": 1
+    },
+    {
+      "type": "checkpoint",
+      "id": "cp8",
+      "tx": 24,
+      "ty": 9
+    },
+    {
+      "type": "enemy",
+      "id": "f1",
+      "kind": "flyer",
+      "tx": 29,
+      "ty": 8,
+      "min_tx": 25,
+      "max_tx": 34,
+      "facing": -1
+    },
+    {
+      "type": "item",
+      "id": "k_blue",
+      "kind": "key_blue",
+      "tx": 28,
+      "ty": 14
+    },
+    {
+      "type": "item",
+      "id": "gem8",
+      "kind": "gem",
+      "tx": 31,
+      "ty": 4
+    },
+    {
+      "type": "enemy",
+      "id": "s1",
+      "kind": "shooter",
+      "tx": 44,
+      "ty": 5,
+      "min_tx": 44,
+      "max_tx": 44,
+      "facing": -1,
+      "shoot_interval": 2
+    },
+    {
+      "type": "item",
+      "id": "k_red",
+      "kind": "key_red",
+      "tx": 45,
+      "ty": 5
+    },
+    {
+      "type": "door",
+      "id": "d2",
+      "tx": 47,
+      "ty": 12,
+      "height": 2,
+      "color": "blue",
+      "open": false
+    },
+    {
+      "type": "door",
+      "id": "d3",
+      "tx": 49,
+      "ty": 12,
+      "height": 2,
+      "color": "red",
+      "open": false
+    },
+    {
+      "type": "item",
+      "id": "fish8",
+      "kind": "fish",
+      "tx": 36,
+      "ty": 13
+    }
+  ]
+}

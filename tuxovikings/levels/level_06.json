@@ -1,0 +1,129 @@
+{
+  "num": 6,
+  "episode": 2,
+  "id": "lvl_06_updraft",
+  "title_hu": "6. A jégszél kürtője",
+  "title_en": "6. Updraft Chimney",
+  "hint_hu": "Pajzsival emelkedj fel a szélcsatornában (pajzs fent: F), kerüld a jégcsapokat, Bárdossal lődd le a denevért!",
+  "hint_en": "Ride the updraft with Buckler's overhead shield (F), dodge icicles, and shoot the flying bat with Blade!",
+  "spawns": {
+    "villam": [
+      2,
+      12
+    ],
+    "bardos": [
+      4,
+      12
+    ],
+    "pajzsi": [
+      6,
+      12
+    ]
+  },
+  "grid": [
+    "##################################################",
+    "#.........................................#......#",
+    "#.........................................#......#",
+    "#.........................................#......#",
+    "#.........................................#......#",
+    "#..#####..UU..............................#......#",
+    "#.........UU#############L................#......#",
+    "#.........UU....#........L...#............#......#",
+    "#.........UU....#........L...#............#......#",
+    "#.........UU....#........L..L==========L..#......#",
+    "#.........UU....#........L..L#.........L..#......#",
+    "#.........UU.............L..LB.........L.....EEE.#",
+    "#.........UU.............L..LB.........L.....EEE.#",
+    "##############################~~~~~~~#############",
+    "##############################~~~~~~~#############",
+    "##################################################"
+  ],
+  "objects": [
+    {
+      "type": "icicle",
+      "id": "ic1",
+      "tx": 13,
+      "ty": 1
+    },
+    {
+      "type": "icicle",
+      "id": "ic2",
+      "tx": 21,
+      "ty": 1
+    },
+    {
+      "type": "switch",
+      "id": "sw1",
+      "tx": 14,
+      "ty": 5,
+      "target_ids": [
+        "d1"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "d1",
+      "tx": 16,
+      "ty": 11,
+      "height": 2,
+      "color": "green",
+      "open": false
+    },
+    {
+      "type": "enemy",
+      "id": "f1",
+      "kind": "flyer",
+      "tx": 20,
+      "ty": 4,
+      "min_tx": 16,
+      "max_tx": 24,
+      "facing": -1
+    },
+    {
+      "type": "item",
+      "id": "gem6",
+      "kind": "gem",
+      "tx": 5,
+      "ty": 4
+    },
+    {
+      "type": "checkpoint",
+      "id": "cp6",
+      "tx": 26,
+      "ty": 12
+    },
+    {
+      "type": "enemy",
+      "id": "f2",
+      "kind": "flyer",
+      "tx": 34,
+      "ty": 7,
+      "min_tx": 30,
+      "max_tx": 38,
+      "facing": -1
+    },
+    {
+      "type": "item",
+      "id": "k_blue",
+      "kind": "key_blue",
+      "tx": 33,
+      "ty": 13
+    },
+    {
+      "type": "door",
+      "id": "d2",
+      "tx": 42,
+      "ty": 11,
+      "height": 2,
+      "color": "blue",
+      "open": false
+    },
+    {
+      "type": "item",
+      "id": "fish6",
+      "kind": "fish",
+      "tx": 35,
+      "ty": 8
+    }
+  ]
+}

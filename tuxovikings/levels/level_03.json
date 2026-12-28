@@ -1,0 +1,113 @@
+{
+  "num": 3,
+  "id": "lvl_03_pajzsi",
+  "title_hu": "3. Pajzsi oltalma",
+  "title_en": "3. Buckler's Shield",
+  "hint_hu": "Pajzsival védd ki a lövéseket, tarts lépcsőt (F/Z) a társaknak, majd siklj át a szakadék felett!",
+  "hint_en": "Block shots with Buckler's shield, hold it up (F/Z) as a step, then glide across the chasm!",
+  "spawns": {
+    "villam": [
+      2,
+      11
+    ],
+    "bardos": [
+      4,
+      11
+    ],
+    "pajzsi": [
+      6,
+      11
+    ]
+  },
+  "grid": [
+    "####################################",
+    "#.............................#....#",
+    "#.............................#....#",
+    "#.............................#....#",
+    "#.............................#....#",
+    "#.............................#....#",
+    "#.............................#....#",
+    "#.............................#....#",
+    "#.................####L.......#....#",
+    "#..................#..L.......#....#",
+    "#.....................L........EEE.#",
+    "#.....................L........EEE.#",
+    "#######################......#######",
+    "#######################^^^^^^#######",
+    "####################################"
+  ],
+  "objects": [
+    {
+      "type": "enemy",
+      "id": "s1",
+      "kind": "shooter",
+      "tx": 15,
+      "ty": 11,
+      "min_tx": 15,
+      "max_tx": 15,
+      "facing": -1,
+      "shoot_interval": 1.9
+    },
+    {
+      "type": "door",
+      "id": "d0",
+      "tx": 19,
+      "ty": 10,
+      "height": 2,
+      "color": "green",
+      "open": false
+    },
+    {
+      "type": "switch",
+      "id": "sw0",
+      "tx": 19,
+      "ty": 7,
+      "target_ids": [
+        "d0"
+      ]
+    },
+    {
+      "type": "item",
+      "id": "k_blue",
+      "kind": "key_blue",
+      "tx": 20,
+      "ty": 7
+    },
+    {
+      "type": "elevator",
+      "id": "el1",
+      "tx": 23,
+      "ty": 12,
+      "width_tiles": 2,
+      "dx": 4,
+      "dy": 0,
+      "speed": 95,
+      "active": false
+    },
+    {
+      "type": "switch",
+      "id": "sw1",
+      "tx": 29,
+      "ty": 11,
+      "target_ids": [
+        "el1"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "d1",
+      "tx": 30,
+      "ty": 10,
+      "height": 2,
+      "color": "blue",
+      "open": false
+    },
+    {
+      "type": "item",
+      "id": "fish1",
+      "kind": "fish",
+      "tx": 11,
+      "ty": 11
+    }
+  ]
+}

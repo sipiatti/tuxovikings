@@ -1,0 +1,163 @@
+{
+  "num": 7,
+  "episode": 2,
+  "id": "lvl_07_shield_garrison",
+  "title_hu": "7. Pajzsos őrség",
+  "title_en": "7. Shielded Garrison",
+  "hint_hu": "A pajzsos őrt csak hátulról ütheted meg! Villámmal nyisd meg a felső utat, majd kerüld meg az őröket!",
+  "hint_en": "Shielded guards can only be hit from behind! Open the path with Flash, then flank the guards!",
+  "spawns": {
+    "villam": [
+      3,
+      6
+    ],
+    "bardos": [
+      3,
+      12
+    ],
+    "pajzsi": [
+      5,
+      12
+    ]
+  },
+  "grid": [
+    "####################################################",
+    "#.....#......................................#.....#",
+    "#.....B......................................#.....#",
+    "#.....B......................................#.....#",
+    "#.#####......................................#.....#",
+    "#............................................#.....#",
+    "#........................................H...#.....#",
+    "#################L...........................#.....#",
+    "#...............#L...........................#.....#",
+    "#...............#L..............######L......#.....#",
+    "#...............#L....................L......#.....#",
+    "#................L....................L........EEE.#",
+    "#................L....................L........EEE.#",
+    "###################IIIIIIIII###########.....########",
+    "#######################################^^^^^########",
+    "####################################################"
+  ],
+  "objects": [
+    {
+      "type": "item",
+      "id": "gem7",
+      "kind": "gem",
+      "tx": 3,
+      "ty": 3
+    },
+    {
+      "type": "switch",
+      "id": "sw0",
+      "tx": 14,
+      "ty": 6,
+      "target_ids": [
+        "d0"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "d0",
+      "tx": 16,
+      "ty": 11,
+      "height": 2,
+      "color": "green",
+      "open": false
+    },
+    {
+      "type": "enemy",
+      "id": "sg1",
+      "kind": "shield_guard",
+      "tx": 12,
+      "ty": 12,
+      "min_tx": 9,
+      "max_tx": 14,
+      "facing": -1
+    },
+    {
+      "type": "crate",
+      "id": "c1",
+      "tx": 21,
+      "ty": 12
+    },
+    {
+      "type": "plate",
+      "id": "pl1",
+      "tx": 26,
+      "ty": 12,
+      "target_ids": [
+        "el1"
+      ]
+    },
+    {
+      "type": "elevator",
+      "id": "el1",
+      "tx": 29,
+      "ty": 12,
+      "width_tiles": 2,
+      "dx": 0,
+      "dy": -3,
+      "speed": 85,
+      "active": false
+    },
+    {
+      "type": "checkpoint",
+      "id": "cp7",
+      "tx": 33,
+      "ty": 8
+    },
+    {
+      "type": "enemy",
+      "id": "sg2",
+      "kind": "shield_guard",
+      "tx": 35,
+      "ty": 8,
+      "min_tx": 34,
+      "max_tx": 37,
+      "facing": -1
+    },
+    {
+      "type": "elevator",
+      "id": "el2",
+      "tx": 39,
+      "ty": 13,
+      "width_tiles": 2,
+      "dx": 3,
+      "dy": 0,
+      "speed": 95,
+      "active": false
+    },
+    {
+      "type": "switch",
+      "id": "sw2",
+      "tx": 44,
+      "ty": 12,
+      "target_ids": [
+        "el2"
+      ]
+    },
+    {
+      "type": "item",
+      "id": "k_gold",
+      "kind": "key_gold",
+      "tx": 36,
+      "ty": 8
+    },
+    {
+      "type": "door",
+      "id": "d1",
+      "tx": 45,
+      "ty": 11,
+      "height": 2,
+      "color": "gold",
+      "open": false
+    },
+    {
+      "type": "item",
+      "id": "fish7",
+      "kind": "fish",
+      "tx": 24,
+      "ty": 12
+    }
+  ]
+}

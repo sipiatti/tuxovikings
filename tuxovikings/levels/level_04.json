@@ -1,0 +1,105 @@
+{
+  "num": 4,
+  "id": "lvl_04_trio",
+  "title_hu": "4. A három viking próbája",
+  "title_en": "4. Trial of the Three Vikings",
+  "hint_hu": "Egyesítsétek mindhárom pingvin erejét: pajzs, roham + úszás, kulcsátadás (T) és kampó!",
+  "hint_en": "Combine all three penguins: shield block, dash + swim, key passing (T), and grappling hook!",
+  "spawns": {
+    "villam": [
+      2,
+      11
+    ],
+    "bardos": [
+      4,
+      11
+    ],
+    "pajzsi": [
+      5,
+      11
+    ]
+  },
+  "grid": [
+    "######################################",
+    "#................#...................#",
+    "#................#...................#",
+    "#................#...................#",
+    "#................#...................#",
+    "#................#.......H...........#",
+    "#....................................#",
+    "#....................................#",
+    "#............L#######L#.....####L....#",
+    "#............L#......L..........L....#",
+    "#............LB......L..........LEEE.#",
+    "#............LB......L..........LEEE.#",
+    "###############~~~~~~#####......######",
+    "###############~~~~~~#####^^^^^^######",
+    "######################################"
+  ],
+  "objects": [
+    {
+      "type": "enemy",
+      "id": "s1",
+      "kind": "shooter",
+      "tx": 11,
+      "ty": 11,
+      "min_tx": 11,
+      "max_tx": 11,
+      "facing": -1,
+      "shoot_interval": 2
+    },
+    {
+      "type": "door",
+      "id": "d1",
+      "tx": 17,
+      "ty": 6,
+      "height": 2,
+      "color": "gold",
+      "open": false
+    },
+    {
+      "type": "item",
+      "id": "k_gold",
+      "kind": "key_gold",
+      "tx": 22,
+      "ty": 11
+    },
+    {
+      "type": "elevator",
+      "id": "el1",
+      "tx": 23,
+      "ty": 8,
+      "width_tiles": 2,
+      "dx": 3,
+      "dy": 0,
+      "speed": 95,
+      "active": false
+    },
+    {
+      "type": "enemy",
+      "id": "e1",
+      "kind": "patrol",
+      "tx": 29,
+      "ty": 7,
+      "min_tx": 28,
+      "max_tx": 30,
+      "facing": -1
+    },
+    {
+      "type": "switch",
+      "id": "sw1",
+      "tx": 31,
+      "ty": 7,
+      "target_ids": [
+        "el1"
+      ]
+    },
+    {
+      "type": "item",
+      "id": "fish1",
+      "kind": "fish",
+      "tx": 15,
+      "ty": 7
+    }
+  ]
+}
