@@ -67,8 +67,12 @@ class Penguin:
         return 265.0 if self.hid == "villam" else 185.0
 
     @property
+    def can_jump(self) -> bool:
+        return self.hid == "villam"
+
+    @property
     def jump_speed(self) -> float:
-        return -545.0 if self.hid == "villam" else -445.0
+        return -545.0 if self.hid == "villam" else 0.0
 
 
 @dataclass
@@ -186,8 +190,8 @@ class Crate:
     y: float
     vx: float = 0.0
     vy: float = 0.0
-    w: int = 32
-    h: int = 32
+    w: int = 34
+    h: int = 40
 
     @property
     def rect(self) -> pygame.Rect:

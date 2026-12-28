@@ -1,4 +1,4 @@
-"""Bilingual HU/EN localization for Tuxo Vikings v0.2.0 (default: Hungarian)."""
+"""Bilingual HU/EN localization for Tuxo Vikings v0.3.0 (default: Hungarian)."""
 from __future__ import annotations
 
 STRINGS: dict[str, dict[str, str]] = {
@@ -52,13 +52,13 @@ STRINGS: dict[str, dict[str, str]] = {
         "boss_magma_name": "Magmasárkány",
         "hero_villam_name": "Villám",
         "hero_villam_role": "Gyors ugró",
-        "hero_villam_desc": "Gyorsan fut, nagyot ugrik, falat tör (F/Z) és úszik a vízben.",
+        "hero_villam_desc": "Csak ő tud ugrani! Gyorsan fut, falat tör (F/Z) és úszik a vízben.",
         "hero_bardos_name": "Bárdos",
         "hero_bardos_role": "Harcos",
-        "hero_bardos_desc": "Karddal üt (F/Z), jégnyilat lő (G/X) és kampóval húz/kapaszkodik (E/C).",
+        "hero_bardos_desc": "Nem ugrik — karddal üt (F/Z), jégnyilat lő (G/X), kampóval lendül/húz (E/C).",
         "hero_pajzsi_name": "Pajzsi",
         "hero_pajzsi_role": "Pajzshordozó",
-        "hero_pajzsi_desc": "Pajzsa véd elöl, fent tartva (F/Z) siklik, szélben emelkedik és lépcsőként használható.",
+        "hero_pajzsi_desc": "Nem ugrik — pajzsa véd elöl, fent (F/Z) siklik, szélben felszáll és lépcső Villámnak.",
         "item_key_gold": "Arany kulcs",
         "item_key_blue": "Kék kulcs",
         "item_key_red": "Piros kulcs",
@@ -81,7 +81,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "msg_picked_up": "{name} felvette: {item}",
         "msg_checkpoint": "Ellenőrzőpont aktiválva! (R: vissza ide)",
         "msg_boss_defeated": "{boss} legyőzve! A kijárat megnyílt!",
-        "help_title": "Irányítás — Tuxo Vikings v0.2.0",
+        "help_title": "Irányítás — Tuxo Vikings v0.3.0",
         "help_lines": (
             "Mozgás: ← / → vagy A / D  (ládák tolása nekimenve)\n"
             "Ugrás / Létra / Úszás: Space, ↑ / ↓ (W / S)\n"
@@ -146,13 +146,13 @@ STRINGS: dict[str, dict[str, str]] = {
         "boss_magma_name": "Magma Drake",
         "hero_villam_name": "Flash",
         "hero_villam_role": "Speedy Jumper",
-        "hero_villam_desc": "Runs fast, jumps high, smashes cracked walls (F/Z), and swims.",
+        "hero_villam_desc": "Only Flash can jump! Runs fast, smashes cracked walls (F/Z), and swims.",
         "hero_bardos_name": "Blade",
         "hero_bardos_role": "Warrior",
-        "hero_bardos_desc": "Sword slash (F/Z), ice-arrow shot (G/X), grappling hook (E/C).",
+        "hero_bardos_desc": "Cannot jump — sword (F/Z), ice-arrow (G/X), grappling hook (E/C).",
         "hero_pajzsi_name": "Buckler",
         "hero_pajzsi_role": "Shield Bearer",
-        "hero_pajzsi_desc": "Front shield blocks shots; overhead (F/Z) glides, rides updrafts & acts as a step.",
+        "hero_pajzsi_desc": "Cannot jump — front shield blocks; overhead (F/Z) glides, rides updrafts & steps for Flash.",
         "item_key_gold": "Gold Key",
         "item_key_blue": "Blue Key",
         "item_key_red": "Red Key",
@@ -175,7 +175,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "msg_picked_up": "{name} picked up: {item}",
         "msg_checkpoint": "Checkpoint activated! (R: respawn here)",
         "msg_boss_defeated": "{boss} defeated! The exit gate is open!",
-        "help_title": "Controls — Tuxo Vikings v0.2.0",
+        "help_title": "Controls — Tuxo Vikings v0.3.0",
         "help_lines": (
             "Move: ← / → or A / D  (push crates by walking into them)\n"
             "Jump / Ladder / Swim: Space, ↑ / ↓ (W / S)\n"

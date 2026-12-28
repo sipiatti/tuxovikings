@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tuxovikings"
-version = "0.2.0"
+version = "0.3.0"
 description = "Tuxo Vikings - oldalnezetes, csempes kooperativ pingvin fejtoro platformjatek (3 epizod, 15 palya) / side-view co-op penguin puzzle platformer"
 readme = "README.md"
 license = { text = "MIT" }

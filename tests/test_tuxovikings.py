@@ -28,7 +28,7 @@ class TestTuxoVikingsV020(unittest.TestCase):
         pygame.quit()
 
     def test_version_and_all_15_levels_loaded(self) -> None:
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.3.0")
         self.assertEqual(len(self.levels), 15)
         ep_counts = {1: 0, 2: 0, 3: 0}
         for idx, lv in enumerate(self.levels, start=1):
@@ -309,6 +309,176 @@ class TestTuxoVikingsV020(unittest.TestCase):
                 self.assertGreaterEqual(lv.width, 48, f"{lv.lid} should be multi-screen")
                 self.assertGreaterEqual(len(eng.checkpoints), 1, f"{lv.lid} missing checkpoint")
                 self.assertGreaterEqual(eng.gems_total, 1, f"{lv.lid} missing secret crystal")
+
+
+    def test_only_villam_can_jump(self) -> None:
+        eng = GameEngine(self.levels[0], I18n("hu"))
+        # Settle all 3 penguins on ground
+        for _ in range(10):
+            eng.step(1 / 60.0)
+        v, b, p = eng.penguins
+
+        # Villam CAN jump
+        self.assertTrue(v.can_jump)
+        eng.active_idx = 0
+        eng.step(1 / 60.0, jump_pressed=True)
+        self.assertLess(v.vy, -400.0)
+        self.assertFalse(v.on_ground)
+
+        # Bardos CANNOT jump from ground
+        self.assertFalse(b.can_jump)
+        eng.active_idx = 1
+        by0 = b.y
+        eng.step(1 / 60.0, jump_pressed=True)
+        self.assertEqual(b.vy, 0.0)
+        self.assertTrue(b.on_ground)
+        self.assertAlmostEqual(b.y, by0, delta=0.5)
+
+        # Pajzsi CANNOT jump from ground
+        self.assertFalse(p.can_jump)
+        eng.active_idx = 2
+        py0 = p.y
+        eng.step(1 / 60.0, jump_pressed=True)
+        self.assertEqual(p.vy, 0.0)
+        self.assertTrue(p.on_ground)
+        self.assertAlmostEqual(p.y, py0, delta=0.5)
+
+    def test_pajzsi_glides_across_chasm_without_jumping(self) -> None:
+        eng = GameEngine(self.levels[2], I18n("hu"))  # Level 3
+        ts = eng.ts
+        pajzsi = eng.penguins[2]
+        eng.active_idx = 2
+        # Place Pajzsi on high ledge (22, 7) with shield overhead and walk right (NO jump)
+        pajzsi.x = 22 * ts
+        pajzsi.y = 8 * ts - 34
+        pajzsi.shield_up = True
+        pajzsi.facing = 1
+        hp0 = pajzsi.hp
+        for _ in range(130):
+            eng.step(1 / 60.0, move_x=1, jump_pressed=False)
+        self.assertEqual(pajzsi.hp, hp0)
+        self.assertGreaterEqual(pajzsi.x, 28.5 * ts)
+
+    def test_flush_crate_socket_walkover_for_non_jumper(self) -> None:
+        eng = GameEngine(self.levels[4], I18n("hu"))  # Level 5
+        ts = eng.ts
+        crate = eng.crates[0]
+        plate = eng.plates[0]
+        door = next(d for d in eng.doors if d.did == "d1")
+        # Socket crate into recessed pressure plate at (15, 13)
+        crate.x = plate.tx * ts + 3
+        crate.y = (plate.ty + 1) * ts - crate.h
+        eng.step(1 / 60.0)
+        self.assertTrue(plate.pressed)
+        self.assertTrue(door.is_open)
+        # Non-jumping Bardos walks right across the socketed crate without jumping
+        b = eng.penguins[1]
+        eng.active_idx = 1
+        b.x = 13 * ts
+        b.y = 13 * ts - 34
+        for _ in range(90):
+            eng.step(1 / 60.0, move_x=1, jump_pressed=False)
+        self.assertGreater(b.x, 16.5 * ts)
+
+    def test_strict_per_hero_reachability_all_15_levels(self) -> None:
+        """BFS verifying Villam (jump), Bardos (NO jump), and Pajzsi (NO jump) all reach Exit on all 15 levels."""
+        from collections import deque
+        import math
+
+        solid = {"#", "I", "<", ">"}  # 'B' is broken by Villam
+        for lv in self.levels:
+            H, W = lv.height, lv.width
+            grid = lv.tiles
+
+            def tile(x: int, y: int) -> str:
+                if x < 0 or y < 0 or x >= W or y >= H:
+                    return "#"
+                return grid[y][x]
+
+            elev_support: set[tuple[int, int]] = set()
+            elev_groups: list[list[tuple[int, int]]] = []
+            for o in lv.objects:
+                if o.get("type") == "elevator":
+                    x0 = min(int(o["tx"]), int(o["tx"]) + int(o.get("dx", 0)))
+                    x1 = max(int(o["tx"]), int(o["tx"]) + int(o.get("dx", 0))) + int(o.get("width_tiles", 2)) - 1
+                    y0 = min(int(o["ty"]), int(o["ty"]) + int(o.get("dy", 0)))
+                    y1 = max(int(o["ty"]), int(o["ty"]) + int(o.get("dy", 0)))
+                    grp: list[tuple[int, int]] = []
+                    for ey in range(y0, y1 + 1):
+                        for ex in range(x0, x1 + 1):
+                            elev_support.add((ex, ey))
+                            grp.append((ex, ey - 1))
+                    elev_groups.append(grp)
+
+            hooks = [(x, y) for y in range(H) for x in range(W) if grid[y][x] == "H"]
+
+            for hid in ("villam", "bardos", "pajzsi"):
+                sx, sy = lv.spawns[hid]
+                vis: set[tuple[int, int]] = {(sx, sy)}
+                q: deque[tuple[int, int]] = deque([(sx, sy)])
+
+                def push(nx: int, ny: int) -> None:
+                    if nx < 0 or ny < 0 or nx >= W or ny >= H:
+                        return
+                    t = tile(nx, ny)
+                    if t in solid or t == "^" or (t == "~" and hid != "villam"):
+                        return
+                    if (nx, ny) not in vis:
+                        vis.add((nx, ny))
+                        q.append((nx, ny))
+
+                while q:
+                    x, y = q.popleft()
+                    t = tile(x, y)
+                    below = tile(x, y + 1)
+                    sup = (below in solid) or (below in ("=", "L")) or ((x, y + 1) in elev_support) or (hid == "villam" and t == "~")
+
+                    if sup or t == "L" or (hid == "villam" and t == "~"):
+                        push(x - 1, y)
+                        push(x + 1, y)
+                    if t == "L":
+                        push(x, y - 1)
+                        push(x, y + 1)
+                    if below == "L":
+                        push(x, y + 1)
+                    if hid == "villam" and t == "~":
+                        push(x, y - 1)
+                        push(x, y + 1)
+                    if hid == "pajzsi" and t == "U":
+                        for nx, ny in ((x, y - 1), (x - 1, y), (x + 1, y), (x - 1, y - 1), (x + 1, y - 1)):
+                            push(nx, ny)
+                    if not sup and t != "L" and not (hid == "villam" and t == "~"):
+                        push(x, y + 1)
+                        if tile(x - 1, y) not in solid:
+                            push(x - 1, y + 1)
+                        if tile(x + 1, y) not in solid:
+                            push(x + 1, y + 1)
+                        if hid == "pajzsi":
+                            if tile(x - 1, y) not in solid and tile(x - 2, y) not in solid:
+                                push(x - 2, y + 1)
+                            if tile(x + 1, y) not in solid and tile(x + 2, y) not in solid:
+                                push(x + 2, y + 1)
+                    for grp in elev_groups:
+                        if (x, y) in grp:
+                            for gx, gy in grp:
+                                push(gx, gy)
+                    if hid == "bardos" and sup:
+                        for hx, hy in hooks:
+                            if math.hypot(hx - x, hy - y) <= 7.6:
+                                push(hx, hy + 1)
+                                for dx in range(-3, 4):
+                                    for dy in range(-1, 2):
+                                        push(hx + dx, hy + 1 + dy)
+                    if hid == "villam" and sup:
+                        for dy in range(1, 4):
+                            if tile(x, y - dy) in solid:
+                                break
+                            push(x, y - dy)
+                            for dx in range(-4, 5):
+                                push(x + dx, y - dy)
+
+                reached_exit = any(grid[y][x] == "E" and (x, y) in vis for y in range(H) for x in range(W))
+                self.assertTrue(reached_exit, f"{lv.lid}: {hid} cannot reach Exit E under Villam-only jump rule")
 
 
 if __name__ == "__main__":

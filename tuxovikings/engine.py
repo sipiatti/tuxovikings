@@ -138,7 +138,7 @@ class GameEngine:
                     Crate(
                         cid=str(obj["id"]),
                         x=tx * ts + 4,
-                        y=(ty + 1) * ts - 32,
+                        y=(ty + 1) * ts - 40,
                     )
                 )
             elif kind == "crusher":
@@ -916,11 +916,12 @@ class GameEngine:
                 p.x, p.y = target_x, target_y
                 p.vx, p.vy = 0.0, 0.0
                 if jump_pressed:
+                    # Controlled grapple swing-off / vault onto the far ledge (not a ground jump)
                     p.grapple_active = False
                     p.grapple_hanging = False
                     p.vy = -440.0
-                    p.vx = p.facing * 235.0
-                    self.sfx("jump")
+                    p.vx = p.facing * 240.0
+                    self.sfx("grapple")
                 elif move_y > 0:
                     p.grapple_active = False
                     p.grapple_hanging = False
@@ -959,8 +960,9 @@ class GameEngine:
             p.vy = move_y * CLIMB_SPEED
             if jump_pressed:
                 p.on_ladder = False
-                p.vy = p.jump_speed * 0.85
-                self.sfx("jump")
+                if p.can_jump:
+                    p.vy = p.jump_speed * 0.85
+                    self.sfx("jump")
         else:
             target_vx = move_x * p.move_speed * (0.55 if p.in_water else 1.0)
             if p.on_ice:
@@ -972,7 +974,7 @@ class GameEngine:
             else:
                 p.vx = target_vx
 
-            if jump_pressed and (p.on_ground or p.in_water):
+            if jump_pressed and p.can_jump and (p.on_ground or p.in_water):
                 p.vy = p.jump_speed * (0.72 if p.in_water else 1.0)
                 p.on_ground = False
                 self.sfx("jump")

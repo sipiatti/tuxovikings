@@ -1,13 +1,13 @@
-# Tuxo Vikings v0.2.0
+# Tuxo Vikings v0.3.0
 
 **Magyar (HU)** | **[English (EN)](#english-en)**
 
 Oldalnézetes, csempés, kooperatív fejtörő-platformjáték három viking pingvinnel, **3 epizóddal és 15 pályával**, a Tuxo játékcsalád pasztell stílusában. Egy pálya csak akkor teljesül, ha **mindhárom pingvin** eléri a kijáratot!
 
 ## A három viking pingvin
-1. **Villám** *(Gyors ugró)* — Gyorsan fut, nagyot ugrik, rohammal (`F` / `Z`) áttöri a repedt falakat, és biztonságosan úszik a vízben.
-2. **Bárdos** *(Harcos)* — Karddal harcol (`F` / `Z`), távolsági jégnyilat lő (`G` / `X`), és kampójával (`E` / `C`) kampópontokra lendül vagy távoli kapcsolókat húz meg.
-3. **Pajzsi** *(Pajzshordozó)* — Elöl tartott pajzsával kivédi a lövedékeket; a feje fölé emelve (`F` / `Z`) lassan siklik, felszáll a szélcsatornákban, kivédi a jégcsapokat és lépcsőként használható.
+1. **Villám** *(Gyors ugró)* — **Csak Villám tud ugrani!** Gyorsan fut, nagyot ugrik, rohammal (`F` / `Z`) áttöri a repedt falakat, és biztonságosan úszik a vízben.
+2. **Bárdos** *(Harcos)* — Nem tud ugrani (létrát, liftet és kampót használ); karddal harcol (`F` / `Z`), távolsági jégnyilat lő (`G` / `X`), és kampójával (`E` / `C`) kampópontokra lendül vagy távoli kapcsolókat húz meg.
+3. **Pajzsi** *(Pajzshordozó)* — Nem tud ugrani (létrát, liftet, szélcsatornát és siklást használ); elöl tartott pajzsával kivédi a lövedékeket; a feje fölé emelve (`F` / `Z`) lassan siklik, felszáll a szélcsatornákban, kivédi a jégcsapokat és lépcsőként használható.
 
 ## Indítás
 ```bash
@@ -20,7 +20,7 @@ python3 -m tuxovikings [--lang hu|en] [--mute]
 | Művelet | Billentyű |
 |---|---|
 | Mozgás / Ládák tolása | `←` / `→` vagy `A` / `D` |
-| Ugrás / Létra / Úszás | `Space`, `↑` / `↓` (`W` / `S`) |
+| Ugrás *(csak Villám!)* / Létra / Úszás | `Space`, `↑` / `↓` (`W` / `S`) |
 | Pingvin váltás | `Tab`, `1` / `2` / `3` vagy kattintás a portréra |
 | Fő képesség (roham / kard / pajzs) | `F` / `Z` / `J` |
 | Másodlagos (Bárdos jégnyíl) | `G` / `X` / `K` |
@@ -57,7 +57,7 @@ python3 -m tuxovikings [--lang hu|en] [--mute]
 
 ## English (EN)
 
-Side-view, tile-based co-op puzzle platformer featuring three pastel Viking penguins across **3 themed episodes and 15 handcrafted levels**. A level is completed only when **all three penguins** reach the exit!
+Side-view, tile-based co-op puzzle platformer featuring three pastel Viking penguins across **3 themed episodes and 15 handcrafted levels**. A level is completed only when **all three penguins** reach the exit! Classic rule: **only Flash (Villám) can jump** — Blade and Buckler rely on ladders, elevators, grappling hooks, updrafts, and shield-gliding.
 
 ### Episodes & Levels
 - **Episode 1: Training Fjord** (Levels 1–4) — Tutorial levels teaching Flash, Blade, Buckler, and teamwork.
